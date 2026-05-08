@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seth's Chhama Chham Waterpark | Gaya, Bihar</title>
+    <style>
+        :root {
+            --primary-blue: #0077b6;
+            --light-blue: #caf0f8;
+            --accent-cyan: #00b4d8;
+            --text-dark: #333333;
+            --white: #ffffff;
+            --success-green: #2a9d8f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fdfd;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(rgba(0, 119, 182, 0.8), rgba(0, 180, 216, 0.8)), url('https://images.unsplash.com/photo-1560090995-01632a28895b?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .rating-badge {
+            background: var(--white);
+            color: var(--text-dark);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .rating-badge span {
+            color: #ffb400;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        h3 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            background: var(--light-blue);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: "🌊";
+            margin-right: 10px;
+        }
+
+        /* Booking Section */
+        #booking {
+            background-color: var(--white);
+            padding: 60px 20px;
+            border-top: 2px dashed var(--accent-cyan);
+            border-bottom: 2px dashed var(--accent-cyan);
+        }
+
+        .booking-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8fdfd;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 1px solid var(--light-blue);
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .ticket-info h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        .ticket-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .ticket-controls input {
+            width: 60px;
+            padding: 8px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .pay-btn {
+            width: 100%;
+            background-color: var(--success-green);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .pay-btn:hover {
+            background-color: #21867a;
+        }
+
+        /* Reviews Section */
+        #reviews {
+            background-color: var(--light-blue);
+            padding: 60px 20px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .review-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .stars {
+            color: #ffb400;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .contact-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>Seth's Chhama Chham Waterpark</h1>
+        <h2>Bihar’s Best Water Park in Gaya</h2>
+        <div class="rating-badge">
+            4.7 <span>★★★★★</span> (14,054 Reviews)
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <div class="grid-2">
+            <div class="about-text">
+                <h3>Welcome to the Fun!</h3>
+                <p>Truly Bihar’s best water park, located in the heart of Bodh Gaya. Our well-maintained grounds, crystal-clean water, and lively atmosphere make it the perfect destination for a refreshing summer day out with family and friends.</p>
+                <br>
+                <p>Safety is our top priority. With active staff, trained lifeguards, and excellent management, you can relax and enjoy while we take care of the rest.</p>
+            </div>
+            <div>
+                <ul class="features-list">
+                    <li>Thrilling Water Slides</li>
+                    <li>Massive Wave Pool</li>
+                    <li>Relaxing Lazy River</li>
+                    <li>Rain Dance Arena</li>
+                    <li>Dedicated Kids' Zone & Bouncers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Ticket Booking & Payment Section -->
+    <section id="booking">
+        <h3>Book Your Tickets Online</h3>
+        <div class="booking-card">
+            <form id="paymentForm">
+                <!-- Adult Tickets -->
+                <div class="ticket-row">
+                    <div class="ticket-info">
+                        <h4>Adult Ticket</h4>
+                        <p>₹599 per person</p>
+                    </div>
+                    <div class="ticket-controls">
+                        <input type="number" id="adultCount" value="0" min="0" onchange="calculateTotal()">
+                    </div>
+                </div>
+
+                <!-- Kids Tickets -->
+                <div class="ticket-row">
+                    <div class="ticket-info">
+                        <h4>Kids Ticket</h4>
+                        <p>₹299 per child</p>
+                    </div>
+                    <div class="ticket-controls">
+                        <input type="number" id="kidCount" value="0" min="0" onchange="calculateTotal()">
+                    </div>
+                </div>
+
+                <!-- Total Calculation -->
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <span id="totalPrice">₹0</span>
+                </div>
+
+                <!-- Payment Button -->
+                <button type="submit" class="pay-btn" id="payButton" disabled>Select Tickets to Pay</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <h3>What Our Guests Say</h3>
+        <div class="container grid-3">
+            <div class="review-card">
+                <h4>Saurav Kumar</h4>
+                <div class="stars">★★★★★</div>
+                <p>"It is best waterpark for this state. It's staff members are too good. Very nice staff. Almost Asutosh ji behaviour is too good no one can beat him. Thank you."</p>
+            </div>
+            <div class="review-card">
+                <h4>Vikram Dutt</h4>
+                <div class="stars">★★★★★</div>
+                <p>"Definitely a must visit place for people of all age groups. The water park is very well maintained and water is clean. Tickets are also quite reasonably priced."</p>
+            </div>
+            <div class="review-card">
+                <h4>Ravi Kumar</h4>
+                <div class="stars">★★★★★</div>
+                <p>"A fun and refreshing spot, perfect for a day out with family and friends, especially during the hot summer months. The water rides are enjoyable."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h3>Plan Your Visit</h3>
+        <div class="grid-2">
+            <div class="contact-info">
+                <h4>Location</h4>
+                <p>📍 Nema village, Gothu, Bihar 824231</p>
+                <p>🗺️ Plus Code: M246+Q7 Gothu, Bihar</p>
+            </div>
+            <div class="contact-info">
+                <h4>Details</h4>
+                <p>📞 Phone: 074794 69978</p>
+                <p>🕒 Hours: 9:00AM - 5:00PM</p>
+                <p>🏊 Swimming Costumes: Available for rent on-site</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Seth's Chhama Chham Waterpark. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Price Calculation and Payment Simulation -->
+    <script>
+        const adultPrice = 599;
+        const kidPrice = 299;
+
+        function calculateTotal() {
+            // Get the current values from the inputs
+            let adultCount = parseInt(document.getElementById('adultCount').value) || 0;
+            let kidCount = parseInt(document.getElementById('kidCount').value) || 0;
+
+            // Prevent negative numbers
+            if(adultCount < 0) { adultCount = 0; document.getElementById('adultCount').value = 0; }
+            if(kidCount < 0) { kidCount = 0; document.getElementById('kidCount').value = 0; }
+
+            // Calculate the total
+            let total = (adultCount * adultPrice) + (kidCount * kidPrice);
+
+            // Update the display
+            document.getElementById('totalPrice').innerText = '₹' + total;
+
+            // Enable/Disable the pay button based on total
+            const payBtn = document.getElementById('payButton');
+            if(total > 0) {
+                payBtn.disabled = false;
+                payBtn.innerText = `Pay ₹${total} Now`;
+                payBtn.style.backgroundColor = 'var(--success-green)';
+            } else {
+                payBtn.disabled = true;
+                payBtn.innerText = 'Select Tickets to Pay';
+                payBtn.style.backgroundColor = '#ccc';
+            }
+        }
+
+        // Simulate the payment gateway redirect
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+            
+            let total = document.getElementById('totalPrice').innerText;
+            
+            // This is where integration with Razorpay/Paytm would happen in reality.
+            alert("Redirecting to secure Payment Gateway...\n\nTotal Amount to pay: " + total + "\n\n(Note: This is a frontend simulation. A real payment gateway requires backend integration.)");
+        });
+    </script>
+</body>
+</html>
